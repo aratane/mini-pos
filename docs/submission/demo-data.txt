@@ -1,0 +1,144 @@
+========================================================================
+              DATA DEMO — MINI POS
+========================================================================
+
+A. AKUN USER
+========================================================================
+
+    Username    | Password  | Role      | Nama Lengkap
+    ------------|-----------|-----------|--------------------
+    admin       | admin123  | ADMIN     | Administrator
+    kasir01     | kasir123  | CASHIER   | Siti Rahayu
+    kasir02     | kasir123  | CASHIER   | Budi Santoso
+
+    Catatan:
+    · ADMIN punya akses penuh ke semua fitur (produk, kategori,
+      transaksi, laporan, pengguna)
+    · CASHIER hanya bisa akses dashboard, produk, transaksi,
+      dan laporan (menu Pengguna tidak muncul)
+
+========================================================================
+
+B. KATEGORI PRODUK
+========================================================================
+
+    ID  | Nama          | Deskripsi               | Jumlah Produk
+    ----|---------------|-------------------------|--------------
+    1   | Makanan       | Makanan siap saji       | 3
+    2   | Minuman       | Minuman dingin dan panas | 3
+    3   | Snack         | Makanan ringan          | 2
+    4   | Alat Tulis    | Peralatan tulis menulis  | 2
+    5   | Kebutuhan RT  | Kebutuhan rumah tangga   | 2
+
+========================================================================
+
+C. PRODUK
+========================================================================
+
+    SKU     | Nama          | Kategori     | Harga     | Stok
+    --------|---------------|--------------|-----------|-----
+    ST001   | Pulpen        | Alat Tulis   | Rp 3.000  | 200
+    ST002   | Buku Tulis    | Alat Tulis   | Rp 5.000  | 146
+    SN001   | Chitato       | Snack        | Rp 10.000 | 1
+    SN002   | Tango         | Snack        | Rp 8.000  | 25
+    BV001   | Teh Botol     | Minuman      | Rp 5.000  | 100
+    BV002   | Kopi Susu     | Minuman      | Rp 8.000  | 79
+    BV003   | Es Jeruk      | Minuman      | Rp 7.000  | 59
+    FD001   | Nasi Goreng   | Makanan      | Rp 15.000 | 48
+    FD002   | Mie Goreng    | Makanan      | Rp 12.000 | 40
+    FD003   | Nasi Uduk     | Makanan      | Rp 10.000 | 30
+    HH001   | Sabun Cuci    | Kebutuhan RT | Rp 12.000 | 2
+    HH002   | Tisu          | Kebutuhan RT | Rp 6.000  | 4
+
+    Produk Low Stock (stok < 5):
+    · Chitato (SN001) — Stok: 1 ⚠
+    · Sabun Cuci (HH001) — Stok: 2 ⚠
+    · Tisu (HH002) — Stok: 4 ⚠
+
+========================================================================
+
+D. TRANSAKSI SAMPLE (dari hasil testing Playwright)
+========================================================================
+
+    1. CSH-1782968725997
+       Tanggal : 2/7/2026, 05.05.26
+       Payment : CASH
+       Total   : Rp 30.000
+       Status  : SUCCESS
+
+    2. QRI-1782977698914
+       Tanggal : 2/7/2026, 07.34.58
+       Payment : QRIS
+       Total   : Rp 5.000
+       Status  : SUCCESS
+
+    3. TRF-1782977722737
+       Tanggal : 2/7/2026, 07.35.22
+       Payment : TRANSFER
+       Total   : Rp 7.000
+       Status  : SUCCESS
+
+    4. QRI-1782978159919
+       Tanggal : 2/7/2026, 07.42.39
+       Payment : QRIS
+       Total   : Rp 5.000
+       Status  : SUCCESS
+
+    5. TRF-1782978225918
+       Tanggal : 2/7/2026, 07.43.45
+       Payment : TRANSFER
+       Total   : Rp 10.000
+       Status  : SUCCESS
+
+    6. QRI-1782978512055
+       Tanggal : 2/7/2026, 07.48.32
+       Payment : QRIS
+       Total   : Rp 10.000
+       Status  : SUCCESS
+
+    7. CSH-1783393757808
+       Tanggal : 7/7/2026, 03.09.17
+       Payment : CASH
+       Total   : Rp 18.000
+       Items   : 2x Buku Tulis (Rp 10.000) + 1x Kopi Susu (Rp 8.000)
+       Status  : SUCCESS
+
+    Ringkasan:
+    · Total Transaksi: 7
+    · Total Revenue: Rp 85.000
+    · Revenue per Metode:
+        - CASH    : 2 transaksi = Rp 48.000
+        - QRIS    : 3 transaksi = Rp 20.000
+        - TRANSFER: 2 transaksi = Rp 17.000
+
+========================================================================
+
+E. DATABASE (SQLite)
+========================================================================
+
+    5 tabel dengan foreign keys dan CHECK constraints:
+
+    Tabel              | Kolom Penting
+    -------------------|------------------------------------------
+    users              | id, username (UNIQUE), password (SHA-256),
+                       | full_name, role (ADMIN/CASHIER),
+                       | is_active, created_at
+                       |
+    categories         | id, name, description, created_at
+                       |
+    products           | id, sku (UNIQUE), name, category_id (FK),
+                       | price (CHECK > 0), stock (CHECK >= 0),
+                       | description, is_active, created_at,
+                       | updated_at
+                       |
+    transactions       | id, transaction_code (UNIQUE), user_id (FK),
+                       | total_amount, payment_method
+                       | (CASH/QRIS/TRANSFER), payment_status
+                       | (PENDING/SUCCESS/FAILED), cash_amount,
+                       | change_amount, transaction_date
+                       |
+    transaction_details| id, transaction_id (FK), product_id (FK),
+                       | product_name, product_price, quantity,
+                       | subtotal
+
+========================================================================

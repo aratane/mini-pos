@@ -1,0 +1,63 @@
+<section>
+    <div class="page-header">
+        <hgroup>
+            <h2>Manajemen User</h2>
+            <p>Kelola user kasir dan admin</p>
+        </hgroup>
+    </div>
+
+    <article>
+        <form id="user-form">
+            <input type="hidden" id="user-id">
+            <header>
+                <strong id="form-title">Tambah User</strong>
+            </header>
+            <div class="grid">
+                <label for="user-username">
+                    Username
+                    <input type="text" id="user-username" placeholder="Username" required minlength="3">
+                </label>
+                <label for="user-password">
+                    Password
+                    <input type="password" id="user-password" placeholder="Minimal 6 karakter" minlength="6">
+                </label>
+            </div>
+            <div class="grid">
+                <label for="user-fullname">
+                    Nama Lengkap
+                    <input type="text" id="user-fullname" placeholder="Nama lengkap" required>
+                </label>
+                <label for="user-role">
+                    Role
+                    <select id="user-role" required>
+                        <option value="CASHIER">Kasir</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </label>
+            </div>
+            <div style="display:flex;gap:0.5rem">
+                <button type="submit">Simpan</button>
+                <button type="button" id="btn-cancel" class="secondary" style="display:none">Batal</button>
+            </div>
+        </form>
+    </article>
+
+    <article>
+        <figure>
+            <table id="user-table" role="grid">
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Nama Lengkap</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="5">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </figure>
+    </article>
+</section>

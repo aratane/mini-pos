@@ -1,0 +1,67 @@
+<section>
+    <div class="page-header">
+        <hgroup>
+            <h2>Manajemen Supplier</h2>
+            <p>Kelola data supplier Mini POS</p>
+        </hgroup>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+        <input type="search" id="supplier-search" placeholder="Cari supplier (nama atau email)" style="margin:0;">
+    </div>
+
+    <!-- Supplier Form (Add/Edit) -->
+    <details id="supplier-form-container">
+        <summary role="button" class="outline">Tambah Supplier Baru</summary>
+        <form id="supplier-form">
+            <div class="grid">
+                <label>
+                    Nama Supplier *
+                    <input type="text" name="name" required placeholder="Contoh: PT Sumber Makmur">
+                </label>
+                <label>
+                    Kontak *
+                    <input type="text" name="contact" required placeholder="Contoh: 081234567890">
+                </label>
+            </div>
+            <div class="grid">
+                <label>
+                    Email
+                    <input type="email" name="email" placeholder="supplier@example.com">
+                </label>
+                <label>
+                    Alamat
+                    <textarea name="address" placeholder="Alamat lengkap supplier (opsional)"></textarea>
+                </label>
+            </div>
+            <input type="hidden" name="edit-id" value="">
+            <div class="grid">
+                <button type="submit" id="supplier-submit-btn">Simpan</button>
+                <button type="button" id="supplier-cancel-edit" class="outline secondary" style="display:none;">Batal Edit</button>
+            </div>
+        </form>
+    </details>
+
+    <!-- Error/Success Message -->
+    <div id="supplier-message" role="alert" style="display: none;"></div>
+
+    <!-- Supplier Table -->
+    <figure>
+        <table role="grid">
+            <thead>
+                <tr>
+                    <th>Nama</th>
+                    <th>Kontak</th>
+                    <th>Email</th>
+                    <th>Alamat</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="supplier-table-body">
+                <!-- Rows di-render oleh SupplierView -->
+            </tbody>
+        </table>
+    </figure>
+</section>

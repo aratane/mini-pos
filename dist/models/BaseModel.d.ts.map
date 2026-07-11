@@ -1,0 +1,1 @@
+{"version":3,"file":"BaseModel.d.ts","sourceRoot":"","sources":["../../src/models/BaseModel.ts"],"names":[],"mappings":"AAAA,8BAAsB,SAAS;IAC3B,OAAO,CAAC,GAAG,CAAS;IACpB,OAAO,CAAC,UAAU,CAAO;gBAEb,EAAE,EAAE,MAAM;IAMtB,IAAI,EAAE,IAAI,MAAM,CAEf;IAED,IAAI,SAAS,IAAI,IAAI,CAEpB;IAED,QAAQ,CAAC,QAAQ,IAAI,OAAO;IAE5B,QAAQ,IAAI,MAAM;CAGrB"}

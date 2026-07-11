@@ -1,0 +1,93 @@
+<section>
+    <div class="page-header">
+        <hgroup>
+            <h2>Pergerakan Stok</h2>
+            <p>Riwayat pergerakan stok barang</p>
+        </hgroup>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="grid" style="margin-bottom: var(--pico-spacing);">
+        <select id="sm-type-filter" style="margin:0;">
+            <option value="">Semua Tipe</option>
+            <option value="IN">IN (Masuk)</option>
+            <option value="OUT">OUT (Keluar)</option>
+            <option value="ADJUSTMENT">ADJUSTMENT (Penyesuaian)</option>
+        </select>
+        <select id="sm-product-filter" style="margin:0;">
+            <option value="">Semua Produk</option>
+        </select>
+        <input type="date" id="sm-start-date" style="margin:0;" placeholder="Tanggal Mulai">
+        <input type="date" id="sm-end-date" style="margin:0;" placeholder="Tanggal Akhir">
+        <button type="button" id="sm-filter-btn" style="margin:0;">Filter</button>
+        <button type="button" id="sm-reset-btn" class="outline secondary" style="margin:0;">Reset</button>
+    </div>
+
+    <!-- Error/Success Message -->
+    <div id="sm-message" role="alert" style="display: none;"></div>
+
+    <!-- Movements Table -->
+    <figure>
+        <table role="grid">
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Produk</th>
+                    <th>Tipe</th>
+                    <th>Qty</th>
+                    <th>Alasan</th>
+                    <th>Referensi</th>
+                    <th>Stok Sebelum</th>
+                    <th>Stok Setelah</th>
+                </tr>
+            </thead>
+            <tbody id="sm-table-body">
+                <!-- Rows di-render oleh StockMovementView -->
+            </tbody>
+        </table>
+    </figure>
+
+    <!-- Stock Valuation Section -->
+    <article id="sm-valuation-section">
+        <header>
+            <h3>Nilai Inventory</h3>
+        </header>
+        <p style="font-size: 1.5rem; font-weight: bold;" id="sm-valuation-total">Rp 0</p>
+        <figure>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th>Kategori</th>
+                        <th>Jumlah Produk</th>
+                        <th>Total Nilai</th>
+                    </tr>
+                </thead>
+                <tbody id="sm-valuation-body">
+                    <!-- Rows di-render oleh StockMovementView -->
+                </tbody>
+            </table>
+        </figure>
+    </article>
+
+    <!-- Supplier Performance Section -->
+    <article id="sm-performance-section">
+        <header>
+            <h3>Performa Supplier</h3>
+        </header>
+        <figure>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th>Nama Supplier</th>
+                        <th>Total PO</th>
+                        <th>Total Pengeluaran</th>
+                        <th>Rata-rata Lead Time (hari)</th>
+                    </tr>
+                </thead>
+                <tbody id="sm-performance-body">
+                    <!-- Rows di-render oleh StockMovementView -->
+                </tbody>
+            </table>
+        </figure>
+    </article>
+</section>

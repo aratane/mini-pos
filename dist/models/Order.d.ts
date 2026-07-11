@@ -1,0 +1,46 @@
+import { Cart } from "./Cart.js";
+import { OrderItem } from "./OrderItem.js";
+export type OrderStatus = "PENDING" | "PAID" | "PROCESSING" | "COMPLETED" | "CANCELLED";
+export type PaymentMethod = "CASH" | "CARD" | "E-WALLET" | "QRIS";
+export declare class Order {
+    private _id;
+    private _userId;
+    private _items;
+    private _subtotal;
+    private _tax;
+    private _discount;
+    private _total;
+    private _paymentMethod;
+    private _status;
+    private _createdAt;
+    private _updatedAt;
+    private static _nextId;
+    private static _taxRate;
+    constructor(cart: Cart, paymentMethod?: PaymentMethod, discount?: number);
+    get id(): number;
+    get userId(): number;
+    get items(): OrderItem[];
+    get subtotal(): number;
+    get tax(): number;
+    get discount(): number;
+    get total(): number;
+    get paymentMethod(): PaymentMethod;
+    get status(): OrderStatus;
+    get createdAt(): Date;
+    get updatedAt(): Date;
+    get itemCount(): number;
+    private convertCartItems;
+    private calculateTotal;
+    processPayment(): void;
+    startProcessing(): void;
+    complete(): void;
+    cancel(): void;
+    applyDiscount(discount: number): void;
+    getFormattedSubtotal(): string;
+    getFormattedTax(): string;
+    getFormattedDiscount(): string;
+    getFormattedTotal(): string;
+    toString(): string;
+    private touch;
+}
+//# sourceMappingURL=Order.d.ts.map

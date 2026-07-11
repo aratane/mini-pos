@@ -1,0 +1,72 @@
+<section>
+    <div class="page-header">
+        <hgroup>
+            <h2>Transaksi Baru</h2>
+            <p>Buat transaksi penjualan</p>
+        </hgroup>
+    </div>
+
+    <!-- Add Item -->
+    <details open>
+        <summary role="button" class="outline">Tambah Item ke Keranjang</summary>
+        <form id="cart-form">
+            <div class="grid">
+                <label>
+                    Produk
+                    <select id="cart-product-select" required>
+                        <option value="">-- Pilih Produk --</option>
+                    </select>
+                </label>
+                <label>
+                    Jumlah
+                    <input type="number" id="cart-quantity" value="1" min="1" required>
+                </label>
+                <label>
+                    &nbsp;
+                    <button type="submit" id="btn-add-to-cart">Tambah</button>
+                </label>
+            </div>
+        </form>
+    </details>
+
+    <!-- Cart Table -->
+    <figure>
+        <table role="grid">
+            <thead>
+                <tr>
+                    <th>Produk</th>
+                    <th>Harga</th>
+                    <th>Jumlah</th>
+                    <th>Subtotal</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="cart-table-body">
+                <tr>
+                    <td colspan="5" style="text-align: center;">Keranjang kosong</td>
+                </tr>
+            </tbody>
+        </table>
+    </figure>
+
+    <!-- Cart Summary -->
+    <article>
+        <div class="grid">
+            <div>
+                <p>Total Item: <strong id="cart-item-count">0</strong></p>
+            </div>
+            <div style="text-align: right;">
+                <p style="font-size: 1.5rem; font-weight: bold;">
+                    Total: Rp <span id="cart-total">0</span>
+                </p>
+            </div>
+        </div>
+        <div class="grid">
+            <button id="btn-checkout" class="contrast">Proses Pembayaran</button>
+            <button id="btn-clear-cart" class="outline secondary">Kosongkan Keranjang</button>
+        </div>
+    </article>
+
+    <!-- Message -->
+    <div id="transaction-message" role="alert" style="display: none;"></div>
+</section>

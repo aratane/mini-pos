@@ -1,0 +1,1 @@
+{"version":3,"file":"StockMovementController.d.ts","sourceRoot":"","sources":["../../src/controllers/StockMovementController.ts"],"names":[],"mappings":"AAIA,qBAAa,uBAAuB;IAChC,OAAO,CAAC,IAAI,CAAoB;IAChC,OAAO,CAAC,GAAG,CAAa;;IAalB,IAAI,IAAI,OAAO,CAAC,IAAI,CAAC;YASb,YAAY;YAIZ,aAAa;YAcb,YAAY;YAeZ,aAAa;YAYb,eAAe;CAWhC"}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini POS System</title>
+    <link rel="stylesheet" href="./styles/pico.min.css">
+    <link rel="stylesheet" href="./styles/app.css">
+</head>
+<body>
+    <button id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+    <div id="sidebar-overlay"></div>
+
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <header>
+                <h3>Mini POS</h3>
+            </header>
+            <ul>
+                <li><a href="#" data-page="dashboard" class="active">Dashboard</a></li>
+                <li><a href="#" data-page="products">Produk</a></li>
+                <li><a href="#" data-page="categories">Kategori</a></li>
+                <li><a href="#" data-page="transactions">Transaksi</a></li>
+                <li><a href="#" data-page="reports">Laporan</a></li>
+                <li><a href="#" data-page="users" style="display:none">Pengguna</a></li>
+                <li><a href="#" data-page="suppliers">Supplier</a></li>
+                <li><a href="#" data-page="purchase-orders">PO</a></li>
+                <li><a href="#" data-page="stock-movements">Stok</a></li>
+            </ul>
+            <footer>
+                <small id="user-info">User: -</small>
+                <label class="dark-mode-toggle">
+                    <input type="checkbox" id="dark-mode-checkbox">
+                    <span>Dark Mode</span>
+                </label>
+                <a href="#" id="btn-logout">Logout</a>
+            </footer>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content" id="main-content">
+            <!-- Konten halaman di-render secara dinamis di sini -->
+        </main>
+    </div>
+    <script type="module" src="../dist/renderer.js"></script>
+</body>
+</html>

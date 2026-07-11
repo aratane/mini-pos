@@ -1,0 +1,235 @@
+<section>
+    <style>
+        /* PO-specific styles (status badges, receipt overlay) */
+        .po-status-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #fff;
+        }
+        .po-status-badge.status-draft { background: #6c757d; }
+        .po-status-badge.status-ordered { background: #0d6efd; }
+        .po-status-badge.status-received { background: #198754; }
+        .po-status-badge.status-cancelled { background: #dc3545; }
+
+        .po-receipt-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .po-receipt-modal {
+            width: 100%;
+            max-width: 600px;
+            background: var(--pico-card-background-color, #fff);
+            border-radius: var(--pico-border-radius, 0.5rem);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .po-receipt-modal article {
+            margin: 0;
+        }
+        .po-receipt-modal table th,
+        .po-receipt-modal table td {
+            padding: 0.4rem 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .po-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .po-toolbar > * {
+            margin: 0 !important;
+        }
+        .po-toolbar details {
+            min-width: 160px;
+        }
+
+        .po-form-total {
+            text-align: right;
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        .po-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .po-detail-header h3 {
+            margin: 0;
+        }
+
+        #po-form-items-body td,
+        #po-detail-items-body td {
+            vertical-align: middle;
+        }
+        #po-form-items-body select,
+        #po-form-items-body input {
+            margin: 0;
+        }
+    </style>
+
+    <div class="page-header">
+        <hgroup>
+            <h2>Manajemen Purchase Order</h2>
+            <p>Kelola pembelian barang ke supplier</p>
+        </hgroup>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="po-toolbar">
+        <button id="po-refresh-btn" class="outline secondary">
+            ↻ Refresh
+        </button>
+        <details id="po-form-container">
+            <summary role="button" class="outline">Buat PO Baru</summary>
+            <form id="po-form" style="margin-top: 1rem;">
+                <div class="grid">
+                    <label>
+                        Supplier *
+                        <select id="po-supplier-select" required>
+                            <option value="">-- Pilih Supplier --</option>
+                        </select>
+                    </label>
+                    <label>
+                        Catatan
+                        <textarea id="po-notes" placeholder="Catatan untuk PO (opsional)"></textarea>
+                    </label>
+                </div>
+
+                <h4>Items</h4>
+                <figure>
+                    <table role="grid">
+                        <thead>
+                            <tr>
+                                <th>Produk</th>
+                                <th>Qty</th>
+                                <th>Harga Satuan</th>
+                                <th>Subtotal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="po-form-items-body">
+                            <!-- Rows ditambahkan oleh PurchaseOrderView -->
+                        </tbody>
+                    </table>
+                </figure>
+                <button type="button" id="po-add-item-btn" class="outline secondary">+ Tambah Item</button>
+
+                <div class="po-form-total">
+                    <strong>Total: </strong><span id="po-form-total">Rp 0</span>
+                </div>
+
+                <div class="grid">
+                    <button type="submit" id="po-submit-btn">Simpan PO</button>
+                    <button type="button" id="po-cancel-form-btn" class="outline secondary">Batal</button>
+                </div>
+            </form>
+        </details>
+        <button id="po-auto-draft-btn" class="outline secondary">
+            Auto-Draft PO
+        </button>
+    </div>
+
+    <!-- Error/Success Message -->
+    <div id="po-message" role="alert" style="display: none;"></div>
+
+    <!-- PO List View -->
+    <div id="po-list-view">
+        <figure>
+            <table role="grid">
+                <thead>
+                    <tr>
+                        <th>Kode PO</th>
+                        <th>Supplier</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th>Tgl Dibuat</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="po-table-body">
+                    <!-- Rows di-render oleh PurchaseOrderView -->
+                </tbody>
+            </table>
+        </figure>
+    </div>
+
+    <!-- PO Detail View -->
+    <div id="po-detail-view" style="display: none;">
+        <article>
+            <header>
+                <div class="po-detail-header">
+                    <div>
+                        <h3 id="po-detail-code">PO-XXXXXXXXXX</h3>
+                        <span id="po-detail-status" class="po-status-badge status-draft">DRAFT</span>
+                    </div>
+                    <div id="po-detail-actions">
+                        <!-- Action buttons di-inject oleh View -->
+                    </div>
+                </div>
+            </header>
+
+            <div class="grid">
+                <div>
+                    <strong>Supplier:</strong>
+                    <span id="po-detail-supplier">-</span>
+                </div>
+                <div>
+                    <strong>Catatan:</strong>
+                    <span id="po-detail-notes">-</span>
+                </div>
+            </div>
+
+            <h4>Items PO</h4>
+            <figure>
+                <table role="grid">
+                    <thead>
+                        <tr>
+                            <th>Produk</th>
+                            <th>Qty</th>
+                            <th>Harga Satuan</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="po-detail-items-body">
+                        <!-- Rows di-render oleh View -->
+                    </tbody>
+                </table>
+            </figure>
+
+            <div class="po-form-total">
+                <strong>Total: </strong><span id="po-detail-total">Rp 0</span>
+            </div>
+
+            <hr>
+            <div class="grid">
+                <div>
+                    <small><strong>Dibuat:</strong> <span id="po-detail-created-at">-</span></small>
+                </div>
+                <div>
+                    <small><strong>Diorder:</strong> <span id="po-detail-ordered-at">-</span></small>
+                </div>
+                <div>
+                    <small><strong>Diterima:</strong> <span id="po-detail-received-at">-</span></small>
+                </div>
+            </div>
+
+            <footer>
+                <button id="po-back-to-list" class="outline">Kembali ke Daftar</button>
+            </footer>
+        </article>
+    </div>
+</section>

@@ -1,0 +1,1 @@
+{"version":3,"file":"StockObserver.d.ts","sourceRoot":"","sources":["../../src/interfaces/StockObserver.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,OAAO,EAAE,MAAM,sBAAsB,CAAC;AAEpD,MAAM,WAAW,aAAa;IAC1B;;;;;;OAMG;IACH,MAAM,CAAC,OAAO,EAAE,OAAO,EAAE,QAAQ,EAAE,MAAM,EAAE,QAAQ,EAAE,MAAM,EAAE,YAAY,EAAE,IAAI,GAAG,KAAK,GAAG,YAAY,GAAG,IAAI,CAAC;CACjH"}
